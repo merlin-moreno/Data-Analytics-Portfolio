@@ -1,43 +1,71 @@
-# Data Analysis Portfolio
+# Data Analytics Portfolio
 
-This portfolio showcases applied data analysis projects focused on pricing dynamics in transportation markets. 
-It combines web scraping, data cleaning, exploratory analysis, and econometric modeling to extract insights from real-world data.
+**Merlin Mirley Moreno Palacios** | M.A. Economic Policy, University of Siegen
 
----
+Applied data projects that combine web scraping, econometrics and machine learning,
+from raw data collection to business-relevant conclusions.
 
-## 📊 FlixBus Pricing Analysis
+## Projects
 
-This project analyzes dynamic pricing strategies using scraped FlixBus data, supported by a structured econometric framework developed in an 
-accompanying document. The analysis follows the methodology of *"Dynamic Pricing and Seat Availability in Intercity Transport Markets"*.
-Results show non-linear price adjustments over time and heterogeneity across routes. Findings were validated against equivalent estimations in R, 
-showing consistent patterns and robust interpretation.
-
----
-
-## ✈️ Ryanair Web Scraping & Pricing Analysis
-
-This project involves building a custom web scraper using Selenium to collect real-time flight data from Ryanair. 
-The dataset was cleaned, standardized (including multi-currency price conversion), and enriched with key variables 
-such as booking horizon and flight duration. The analysis explores pricing patterns across routes and time, highlighting 
-evidence of dynamic pricing behavior.
+| Project | Focus | Tools |
+|---|---|---|
+| [Credit Card Fraud Detection](credit-card-fraud-detection/) | Classification with extreme class imbalance | Python, scikit-learn, XGBoost |
+| [FlixBus Dynamic Pricing](Flixbus/) | Panel econometrics (fixed effects, instrumental variables) | Python, linearmodels, R |
+| [Ryanair Price Analysis](Ryanair/) | Web scraping and exploratory price analysis | Python, Selenium, pandas |
 
 ---
 
-## 🛠️ Tools & Skills
+## Credit Card Fraud Detection
 
-- Python (Pandas, NumPy, Matplotlib, Seaborn, Statsmodels)
-- Web Scraping (Selenium)
-- Data Cleaning & Feature Engineering
-- Data Visualization
-- Econometric Analysis
-- Cross-validation (Python vs R)
+**Question:** Can a model reliably detect fraud when only 0.17% of transactions are fraudulent?
+
+**Approach:** Compared Logistic Regression, Random Forest and XGBoost on 283,726 transactions,
+using class weights to handle the imbalance and fraud-class metrics (precision, recall, F1)
+instead of accuracy.
+
+**Results:**
+- XGBoost achieved the best balance: **75 of 95 frauds detected (recall 79%) with only
+  6 false alarms (precision 93%)** among more than 56,000 legitimate transactions
+- Logistic Regression detected 8 more frauds but generated 1,389 false alarms
+- Best area under the Precision-Recall curve: XGBoost (0.822)
 
 ---
 
-## 📁 Structure
+## FlixBus Dynamic Pricing
 
-- `flixbus/` → Econometric modeling and pricing analysis  
-- `Ryanair/` → Web scraping, data cleaning, and exploratory analysis  
+**Question:** How do bus fares respond to seat availability and time to departure?
+
+**Approach:** Built a panel dataset from web-scraped FlixBus data and estimated fixed-effects
+and instrumental-variable models, following the methodology of *"Dynamic Pricing and Seat
+Availability in Intercity Transport Markets"*.
+
+**Results:**
+- Fares vary systematically with days to departure, following a non-linear pattern
+- Pricing differs substantially across routes
+- Results were replicated in R: fully consistent for the main fare variable
+
+---
+
+## Ryanair Price Analysis
+
+**Question:** How do flight prices change across routes and booking horizons?
+
+**Approach:** Built a custom web scraper with Selenium, then cleaned and standardised
+9,258 observations, including currency conversion from EUR, GBP and MAD.
+
+**Results:**
+- Most fares are below 100 EUR, with more than 3,000 observations below 50 EUR
+- Longer flights tend to be more expensive, although the relationship is not linear
+- Price levels and volatility differ clearly between routes
+
+---
+
+## Skills
+
+**Programming:** Python (pandas, NumPy, scikit-learn, XGBoost, linearmodels), R, SQL
+**Methods:** Machine learning, panel econometrics, web scraping, data cleaning, feature engineering
+**Visualisation:** Matplotlib, Seaborn, Power BI
+**Tools:** Git, GitHub, Jupyter
 
 ---
 
